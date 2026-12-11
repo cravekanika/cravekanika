@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f5f0"><title>Account — CraveKanika</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page auth-modern">
+<header class="site-header auth-header"><a class="brand" href="index.html"><span class="brand-mark">ck</span><span>crave<span class="brand-accent">kanika</span><small>GOOD FOOD. GOOD MOOD.</small></span></a><a class="back-link" href="index.html">← Back to home</a></header>
+<main class="auth-modern-wrap">
+  <section class="auth-visual"><div class="auth-visual-copy"><span class="eyebrow">A LITTLE JOY, IN EVERY ORDER</span><h1>Your next<br><em>favourite</em> bite<br>is closer.</h1><p>Sign in for a smoother way to discover, save and order the food you love.</p><div class="auth-food-note"><span>✦</span><div><b>Good food. Good mood.</b><small>Welcome to CraveKanika</small></div></div></div><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000&q=85" alt="A colourful freshly prepared meal"></section>
+  <section class="auth-card auth-card-modern">
+    <span class="eyebrow" id="authEyebrow">WELCOME BACK</span><h2 id="authTitle">Good to see you.</h2><p class="auth-intro" id="authIntro">Sign in to continue your delicious journey.</p>
+    <div class="auth-tabs account-tabs"><button class="selected" type="button" data-account="signin">Sign in</button><button type="button" data-account="signup">Create account</button></div>
+    <div class="auth-methods"><button type="button" class="selected" data-tab="password">Password</button><button type="button" data-tab="otp">Email OTP</button></div>
+    <form id="passwordForm" class="auth-form"><label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Enter your password"></label><button class="primary-button full auth-submit" type="submit">Sign in <span>→</span></button></form>
+    <form id="otpForm" class="auth-form" hidden><label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><button class="primary-button full auth-submit" type="submit">Send email code <span>→</span></button><label>Verification code<input name="token" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter the code from your email"></label><button class="secondary-button full" id="verifyOtp" type="button">Verify code</button></form>
+    <form id="signupForm" class="auth-form" hidden><label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>Create password<input name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters"></label><button class="primary-button full auth-submit" type="submit">Create account <span>→</span></button></form>
+    <p class="auth-security">Your account details are securely handled by Supabase.</p><p class="tiny-note">Email OTP delivery depends on your Supabase email provider settings. Configure your project in <code>js/config.js</code>.</p><p id="authMessage" class="form-message" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js"></script><script src="js/auth.js"></script>
+<script>
+(() => {
+ const accountButtons=[...document.querySelectorAll('[data-account]')];
+ const methods=[...document.querySelectorAll('[data-tab]')];
+ const password=document.querySelector('#passwordForm'), otp=document.querySelector('#otpForm'), signup=document.querySelector('#signupForm');
+ let account='signin', method='password';
+ function render(){
+  accountButtons.forEach(b=>b.classList.toggle('selected',b.dataset.account===account));
+  methods.forEach(b=>{b.classList.toggle('selected',b.dataset.tab===method);b.hidden=account==='signup';});
+  password.hidden=account!=='signin'||method!=='password'; otp.hidden=account!=='signin'||method!=='otp'; signup.hidden=account!=='signup';
+  document.querySelector('#authEyebrow').textContent=account==='signup'?'JOIN THE GOOD FOOD CLUB':'WELCOME BACK';
+  document.querySelector('#authTitle').textContent=account==='signup'?'Create your account.':'Good to see you.';
+  document.querySelector('#authIntro').textContent=account==='signup'?'A few details and you are ready to explore.':'Sign in to continue your delicious journey.';
+ }
+ accountButtons.forEach(b=>b.addEventListener('click',()=>{account=b.dataset.account;document.querySelector('#authMessage').textContent='';render();}));
+ methods.forEach(b=>b.addEventListener('click',()=>{method=b.dataset.tab;document.querySelector('#authMessage').textContent='';render();}));
+ render();
+})();
+</script>
+</body></html>

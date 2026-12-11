@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e94435">
+  <meta name="description" content="Discover great food and order from CraveKanika.">
+  <title>CraveKanika — Food, delivered with love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="announcement">A little joy, delivered fresh <span>✦</span> Order your favourites today</div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="CraveKanika home"><span class="brand-mark">ck</span><span>crave<span class="brand-accent">kanika</span><small>GOOD FOOD. GOOD MOOD.</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a><a href="#restaurants">Restaurants</a><a href="#popular">Popular</a>
+    </nav>
+    <div class="header-actions">
+      <button class="text-button" id="accountButton">Sign in</button>
+      <button class="cart-button" id="cartOpen" aria-label="Open cart">Bag <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> YOUR CITY, YOUR FLAVOURS</div>
+        <h1>Good food is<br><em>always</em> a good idea.</h1>
+        <p>Discover the best dishes around you. Freshly prepared, thoughtfully delivered, and made to make your day.</p>
+        <div class="hero-search">
+          <span class="search-pin">⌖</span>
+          <input id="searchInput" type="search" placeholder="Search dishes or restaurants..." aria-label="Search dishes or restaurants">
+          <button id="searchButton">Explore</button>
+        </div>
+        <div class="hero-meta"><span>✦ Curated local favourites</span><span>✦ Easy ordering</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1000&q=85" alt="Freshly baked pizza" class="hero-food">
+        <div class="floating-note"><span class="note-star">✦</span><span><b>Made fresh</b><small>Every single order</small></span></div>
+        <div class="hero-sticker">LOVE<br>AT FIRST<br><i>BITE.</i></div>
+      </div>
+    </section>
+
+    <section class="category-section">
+      <div class="section-heading"><div><span class="eyebrow">WHAT ARE YOU CRAVING?</span><h2>Explore by taste</h2></div><span class="muted">Find your next favourite</span></div>
+      <div class="categories" id="categories">
+        <button class="category active" data-category="All"><span>✦</span>All</button>
+        <button class="category" data-category="Pizza"><span>🍕</span>Pizza</button>
+        <button class="category" data-category="Burgers"><span>🍔</span>Burgers</button>
+        <button class="category" data-category="Indian"><span>🍛</span>Indian</button>
+        <button class="category" data-category="Desserts"><span>🍰</span>Desserts</button>
+        <button class="category" data-category="Drinks"><span>🥤</span>Drinks</button>
+      </div>
+    </section>
+
+    <section class="restaurant-section" id="restaurants">
+      <div class="section-heading"><div><span class="eyebrow">HANDPICKED FOR YOU</span><h2>Restaurants to love</h2></div><span class="muted" id="resultCount">A few local favourites</span></div>
+      <div class="restaurant-grid" id="restaurantGrid">
+        <article class="restaurant-card skeleton"></article><article class="restaurant-card skeleton"></article><article class="restaurant-card skeleton"></article>
+      </div>
+    </section>
+
+    <section class="popular-section" id="popular">
+      <div class="popular-banner"><div><span class="eyebrow">THE CRAVEKANIKA PROMISE</span><h2>Every bite should<br>feel like a little celebration.</h2><p>Thoughtful picks, clear prices and a smoother way to order the food you love.</p></div><div class="banner-icon">✳</div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">ck</span><span>crave<span class="brand-accent">kanika</span><small>GOOD FOOD. GOOD MOOD.</small></span></a><p>Made for good food days.</p><span>© <span id="year"></span> CraveKanika</span></footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-head"><div><span class="eyebrow">YOUR SELECTION</span><h2>Your bag <span id="drawerCount">(0)</span></h2></div><button class="icon-button" id="cartClose" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"><div class="empty-cart"><span>♡</span><h3>Your bag is waiting</h3><p>Add something delicious to get started.</p></div></div>
+    <div class="cart-footer"><div class="total-row"><span>Subtotal</span><b id="cartSubtotal">₹0</b></div><p class="tiny-note">Delivery charges, if any, are shown at checkout.</p><button class="primary-button full" id="checkoutButton">Continue to checkout <span>→</span></button></div>
+  </aside>
+
+  <dialog class="checkout-dialog" id="checkoutDialog">
+    <form id="checkoutForm" class="checkout-form">
+      <div class="dialog-head"><div><span class="eyebrow">ALMOST THERE</span><h2>Delivery details</h2></div><button type="button" class="icon-button" id="checkoutClose">×</button></div>
+      <label>Full name<input name="name" required minlength="2" placeholder="Your name"></label>
+      <label>Phone number<input name="phone" required inputmode="tel" pattern="[0-9+ -]{10,16}" placeholder="10-digit phone number"></label>
+      <label>Delivery address<textarea name="address" required minlength="8" rows="3" placeholder="House, street, area, city, PIN code"></textarea></label>
+      <label>Payment method<select name="payment_method"><option value="cod">Cash on Delivery</option></select></label>
+      <div class="checkout-total"><span>Order total</span><b id="checkoutTotal">₹0</b></div>
+      <button class="primary-button full" type="submit">Place order <span>→</span></button>
+      <p class="tiny-note">You must sign in before placing an order. Demo catalogue items are illustrative.</p>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script><script src="js/api.js"></script><script src="js/cart.js"></script><script src="js/app.js"></script>
+</body>
+</html>
